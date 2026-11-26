@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "endpoints": {
+    "rcn": "https://mapy.geoportal.gov.pl/wss/service/rcn",
+    "uldk": "https://uldk.gugik.gov.pl/",
+    "kieg": "https://integracja.gugik.gov.pl/cgi-bin/KrajowaIntegracjaEwidencjiGruntow",
+    "mpzp": "https://mapy.geoportal.gov.pl/wss/ext/KrajowaIntegracjaMiejscowychPlanowZagospodarowaniaPrzestrzennego",
+    "kiut": "https://integracja.gugik.gov.pl/cgi-bin/KrajowaIntegracjaUzbrojeniaTerenu"
+  },
+  "layers": {
+    "kieg": { "enabled": true, "wmsLayers": ["dzialki", "numery_dzialek"], "minZoom": 17 },
+    "mpzp": { "enabled": true, "wmsLayers": ["plany"], "minZoom": 15 },
+    "kiut": {
+      "enabled": true,
+      "wmsLayers": [
+        "przewod_wodociagowy",
+        "przewod_kanalizacyjny",
+        "przewod_gazowy",
+        "przewod_elektroenergetyczny",
+        "przewod_cieplowniczy",
+        "przewod_telekomunikacyjny"
+      ],
+      "minZoom": 15
+    }
+  },
+  "rcn": {
+    "pageSize": 500,
+    "maxPages": 20,
+    "budgetMB": 40,
+    "budgetSeconds": 90,
+    "queryMode": "fesFilter",
+    "excludeFlats": true
+  },
+  "minAppVersion": "1.0.0",
+  "notice": null
+}
