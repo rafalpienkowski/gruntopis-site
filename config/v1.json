@@ -8,8 +8,8 @@
     "kiut": "https://integracja.gugik.gov.pl/cgi-bin/KrajowaIntegracjaUzbrojeniaTerenu"
   },
   "layers": {
-    "kieg": { "enabled": true, "wmsLayers": ["dzialki", "numery_dzialek"], "minZoom": 17 },
-    "mpzp": { "enabled": true, "wmsLayers": ["plany"], "minZoom": 15 },
+    "kieg": { "enabled": true, "wmsLayers": ["dzialki", "numery_dzialek"], "minZoom": 17, "tileSize": 512, "requestsPerMinute": 40 },
+    "mpzp": { "enabled": true, "wmsLayers": ["plany"], "minZoom": 15, "tileSize": 512, "requestsPerMinute": 40 },
     "kiut": {
       "enabled": true,
       "wmsLayers": [
@@ -20,7 +20,9 @@
         "przewod_cieplowniczy",
         "przewod_telekomunikacyjny"
       ],
-      "minZoom": 15
+      "minZoom": 15,
+      "tileSize": 512,
+      "requestsPerMinute": 40
     }
   },
   "rcn": {
