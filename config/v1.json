@@ -5,7 +5,8 @@
     "uldk": "https://uldk.gugik.gov.pl/",
     "kieg": "https://integracja.gugik.gov.pl/cgi-bin/KrajowaIntegracjaEwidencjiGruntow",
     "mpzp": "https://mapy.geoportal.gov.pl/wss/ext/KrajowaIntegracjaMiejscowychPlanowZagospodarowaniaPrzestrzennego",
-    "kiut": "https://integracja.gugik.gov.pl/cgi-bin/KrajowaIntegracjaUzbrojeniaTerenu"
+    "kiut": "https://integracja.gugik.gov.pl/cgi-bin/KrajowaIntegracjaUzbrojeniaTerenu",
+    "nmt": "https://services.gugik.gov.pl/nmt/"
   },
   "layers": {
     "kieg": { "enabled": true, "wmsLayers": ["dzialki", "numery_dzialek"], "minZoom": 17, "tileSize": 512, "requestsPerMinute": 40 },
@@ -34,5 +35,34 @@
     "excludeFlats": true
   },
   "minAppVersion": "1.0.0",
-  "notice": null
+  "notice": null,
+  "purchaseCosts": {
+    "legalStateDate": "2026-11-28",
+    "pccRate": 0.02,
+    "vatRate": 0.23,
+    "notaryBrackets": [
+      { "upTo": 3000, "base": 100, "rate": 0, "over": 0 },
+      { "upTo": 10000, "base": 100, "rate": 0.03, "over": 3000 },
+      { "upTo": 30000, "base": 310, "rate": 0.02, "over": 10000 },
+      { "upTo": 60000, "base": 710, "rate": 0.01, "over": 30000 },
+      { "upTo": 1000000, "base": 1010, "rate": 0.004, "over": 60000 },
+      { "upTo": 2000000, "base": 4770, "rate": 0.002, "over": 1000000 },
+      { "upTo": 5000000, "base": 6770, "rate": 0.0025, "over": 2000000 },
+      { "base": 14270, "rate": 0.0015, "over": 5000000 }
+    ],
+    "notaryCap": 25000,
+    "landRegisterApplicationFee": 300,
+    "courtEntryFee": 200,
+    "copies": 3,
+    "pagesPerCopy": 10,
+    "copyPageFees": [
+      { "upToPage": 10, "fee": 12 },
+      { "upToPage": 20, "fee": 10 },
+      { "fee": 8 }
+    ]
+  },
+  "features": { "purchaseCost": { "enabled": true }, "landTax": { "enabled": true }, "terrain": { "enabled": true }, "soilClass": { "enabled": true }, "utilities": { "enabled": true }, "checklist": { "enabled": true }, "mpzpStatus": { "enabled": true } },
+  "landTax": { "year": 2026, "overrides": {} },
+  "terrain": { "maxPoints": 25, "gentleFromPercent": 3, "steepFromPercent": 9 },
+  "utilities": { "maxRequests": 8 }
 }
