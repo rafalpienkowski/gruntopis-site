@@ -64,5 +64,6 @@
   "features": { "purchaseCost": { "enabled": true }, "landTax": { "enabled": true }, "terrain": { "enabled": true }, "soilClass": { "enabled": true }, "utilities": { "enabled": true }, "checklist": { "enabled": true }, "mpzpStatus": { "enabled": true } },
   "landTax": { "year": 2026, "overrides": {} },
   "terrain": { "maxPoints": 25, "gentleFromPercent": 3, "steepFromPercent": 9 },
-  "utilities": { "maxRequests": 8 }
+  "utilities": { "maxRequests": 8 },
+  "support": { "email": "kontakt@gruntopis.pl" }
 }
