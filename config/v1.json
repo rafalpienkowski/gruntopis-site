@@ -6,11 +6,35 @@
     "kieg": "https://integracja.gugik.gov.pl/cgi-bin/KrajowaIntegracjaEwidencjiGruntow",
     "mpzp": "https://mapy.geoportal.gov.pl/wss/ext/KrajowaIntegracjaMiejscowychPlanowZagospodarowaniaPrzestrzennego",
     "kiut": "https://integracja.gugik.gov.pl/cgi-bin/KrajowaIntegracjaUzbrojeniaTerenu",
-    "nmt": "https://services.gugik.gov.pl/nmt/"
+    "nmt": "https://services.gugik.gov.pl/nmt/",
+    "shadedRelief": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMT/GRID1/WMS/ShadedRelief"
   },
   "layers": {
-    "kieg": { "enabled": true, "wmsLayers": ["dzialki", "numery_dzialek"], "minZoom": 17, "tileSize": 512, "requestsPerMinute": 40 },
-    "mpzp": { "enabled": true, "wmsLayers": ["plany"], "minZoom": 15, "tileSize": 512, "requestsPerMinute": 40 },
+    "kieg": {
+      "enabled": true,
+      "wmsLayers": [
+        "dzialki",
+        "numery_dzialek"
+      ],
+      "minZoom": 17,
+      "tileSize": 512,
+      "requestsPerMinute": 40
+    },
+    "mpzp": {
+      "enabled": true,
+      "wmsLayers": [
+        "raster",
+        "wektor-str",
+        "wektor-pow",
+        "wektor-lin",
+        "wektor-pkt",
+        "wektor-lzb",
+        "plany_granice"
+      ],
+      "minZoom": 17,
+      "tileSize": 512,
+      "requestsPerMinute": 40
+    },
     "kiut": {
       "enabled": true,
       "wmsLayers": [
@@ -21,16 +45,25 @@
         "przewod_cieplowniczy",
         "przewod_telekomunikacyjny"
       ],
-      "minZoom": 15,
+      "minZoom": 18,
       "tileSize": 512,
       "requestsPerMinute": 40
+    },
+    "shadedRelief": {
+      "enabled": true,
+      "wmsLayers": [
+        "Raster"
+      ],
+      "minZoom": 14,
+      "tileSize": 512,
+      "requestsPerMinute": 20
     }
   },
   "rcn": {
     "pageSize": 500,
-    "maxPages": 20,
-    "budgetMB": 40,
-    "budgetSeconds": 90,
+    "maxPages": 40,
+    "budgetMB": 60,
+    "budgetSeconds": 120,
     "queryMode": "fesFilter",
     "excludeFlats": true
   },
@@ -41,14 +74,53 @@
     "pccRate": 0.02,
     "vatRate": 0.23,
     "notaryBrackets": [
-      { "upTo": 3000, "base": 100, "rate": 0, "over": 0 },
-      { "upTo": 10000, "base": 100, "rate": 0.03, "over": 3000 },
-      { "upTo": 30000, "base": 310, "rate": 0.02, "over": 10000 },
-      { "upTo": 60000, "base": 710, "rate": 0.01, "over": 30000 },
-      { "upTo": 1000000, "base": 1010, "rate": 0.004, "over": 60000 },
-      { "upTo": 2000000, "base": 4770, "rate": 0.002, "over": 1000000 },
-      { "upTo": 5000000, "base": 6770, "rate": 0.0025, "over": 2000000 },
-      { "base": 14270, "rate": 0.0015, "over": 5000000 }
+      {
+        "upTo": 3000,
+        "base": 100,
+        "rate": 0,
+        "over": 0
+      },
+      {
+        "upTo": 10000,
+        "base": 100,
+        "rate": 0.03,
+        "over": 3000
+      },
+      {
+        "upTo": 30000,
+        "base": 310,
+        "rate": 0.02,
+        "over": 10000
+      },
+      {
+        "upTo": 60000,
+        "base": 710,
+        "rate": 0.01,
+        "over": 30000
+      },
+      {
+        "upTo": 1000000,
+        "base": 1010,
+        "rate": 0.004,
+        "over": 60000
+      },
+      {
+        "upTo": 2000000,
+        "base": 4770,
+        "rate": 0.002,
+        "over": 1000000
+      },
+      {
+        "upTo": 5000000,
+        "base": 6770,
+        "rate": 0.0025,
+        "over": 2000000
+      },
+      {
+        "base": 14270,
+        "rate": 0.0015,
+        "over": 5000000
+      }
     ],
     "notaryCap": 25000,
     "landRegisterApplicationFee": 300,
@@ -56,14 +128,84 @@
     "copies": 3,
     "pagesPerCopy": 10,
     "copyPageFees": [
-      { "upToPage": 10, "fee": 12 },
-      { "upToPage": 20, "fee": 10 },
-      { "fee": 8 }
+      {
+        "upToPage": 10,
+        "fee": 12
+      },
+      {
+        "upToPage": 20,
+        "fee": 10
+      },
+      {
+        "fee": 8
+      }
     ]
   },
-  "features": { "purchaseCost": { "enabled": true }, "landTax": { "enabled": true }, "terrain": { "enabled": true }, "soilClass": { "enabled": true }, "utilities": { "enabled": true }, "checklist": { "enabled": true }, "mpzpStatus": { "enabled": true } },
-  "landTax": { "year": 2026, "overrides": {} },
-  "terrain": { "maxPoints": 25, "gentleFromPercent": 3, "steepFromPercent": 9 },
-  "utilities": { "maxRequests": 8 },
-  "support": { "email": "kontakt@gruntopis.pl" }
+  "footprint": {
+    "setbacksMetres": [
+      3,
+      4
+    ],
+    "maxPlotAreaSquareMetres": 5000,
+    "stripMaxWidthMetres": 6,
+    "stripMinLengthMetres": 10,
+    "minimumHouseMetres": 6
+  },
+  "features": {
+    "purchaseCost": {
+      "enabled": true
+    },
+    "landTax": {
+      "enabled": true
+    },
+    "terrain": {
+      "enabled": true
+    },
+    "soilClass": {
+      "enabled": true
+    },
+    "utilities": {
+      "enabled": true
+    },
+    "checklist": {
+      "enabled": true
+    },
+    "mpzpStatus": {
+      "enabled": true
+    },
+    "addressSearch": {
+      "enabled": true
+    },
+    "planDetails": {
+      "enabled": true
+    },
+    "planLink": {
+      "enabled": true
+    },
+    "officeContacts": {
+      "enabled": true
+    },
+    "footprint": {
+      "enabled": true
+    }
+  },
+  "landTax": {
+    "year": 2026,
+    "overrides": {}
+  },
+  "terrain": {
+    "maxPoints": 25,
+    "gentleFromPercent": 3,
+    "steepFromPercent": 9
+  },
+  "utilities": {
+    "maxRequests": 8
+  },
+  "purchases": {
+    "freeUnlocks": 3,
+    "verdict": "paid"
+  },
+  "support": {
+    "email": "kontakt@gruntopis.pl"
+  }
 }
