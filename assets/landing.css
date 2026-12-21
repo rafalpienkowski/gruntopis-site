@@ -3,7 +3,7 @@
 @font-face{font-family:"Brygada 1918";src:url("/assets/fonts/brygada1918-italic-500-pl.woff2") format("woff2");font-weight:500;font-style:italic;font-display:swap}
 @font-face{font-family:"Arkusz Mono";src:url("/assets/fonts/arkuszmono-italic-400-pl.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
 
-main.landing{max-width:none;padding:0}
+main.landing{max-width:none;padding:0;--section:clamp(3rem,1.37rem + 4.6vw,5.5rem)}  /* landing only: 88 px from 1440 (the base 120 px left 240 px between sections) */
 .defs{position:absolute}
 .wrap{width:min(100% - 2*var(--gutter),var(--wide));margin-inline:auto}
 .sec{padding-block:var(--section)}
@@ -12,13 +12,7 @@ main.landing{max-width:none;padding:0}
 h4{font:800 var(--step-0)/1.3 var(--font-body);margin:var(--s5) 0 var(--s1)}
 
 /* labels in slanted technical lettering */
-.kick,.cap,.moment,.also-h,.sheet-note,.b-k{font:italic 400 var(--step--1)/1.45 var(--font-mono)}
-.kick{color:var(--red);margin:0 0 var(--s3)}
-.kick-line{display:flex;align-items:center;gap:14px}
-.kick-line::before{content:"";flex:none;width:44px;height:9px;background:
-  radial-gradient(circle,var(--bg) 2.4px,var(--red) 2.6px,var(--red) 4px,transparent 4.3px) 0 50%/9px 9px no-repeat,
-  radial-gradient(circle,var(--bg) 2.4px,var(--red) 2.6px,var(--red) 4px,transparent 4.3px) 100% 50%/9px 9px no-repeat,
-  linear-gradient(var(--red),var(--red)) 50% 50%/30px 1.5px no-repeat}
+.cap,.also-h,.b-k{font:italic 400 var(--step--1)/1.45 var(--font-mono)}
 .cap{color:var(--muted);margin:var(--s3) 0 0;max-width:46em}
 .intro{font-size:var(--step-1);line-height:1.5;max-width:34em;margin:var(--s4) 0 0}
 .sec-head{margin-bottom:var(--block)}
@@ -69,17 +63,14 @@ h4{font:800 var(--step-0)/1.3 var(--font-body);margin:var(--s5) 0 var(--s1)}
 .chip small{display:block;font:500 var(--step--1)/1.4 var(--font-body);color:var(--muted);margin-top:2px}
 .more{display:inline-flex;align-items:center;gap:8px;font-weight:700;padding:var(--s3) 0;color:var(--fg);text-decoration-color:var(--accent);text-decoration-thickness:2px}
 .more svg{color:var(--accent)}
-.sheet-note{display:none}
 .hero-fig{margin:var(--s5) 0 0;position:relative;padding-top:652px}
 .hero-fig .map{position:absolute;top:0;left:calc(50% - 401px);width:697px;height:646px;max-width:none}
-.hero-fig .cap{margin:0;padding:0 var(--gutter) var(--s4);text-align:center;font-size:12px}
 .paper-map{opacity:.55}
 .map .dim{font:italic 400 10.5px var(--font-mono);fill:var(--red);text-anchor:middle}
 .map .hlnum{font:800 14px var(--font-body);fill:var(--accent)}
 .map .margin{display:none}
 .map .margin text{font:italic 400 10.5px var(--font-mono);fill:var(--muted)}
 .map .psheet text{fill:var(--fg)}
-.stamp-svg{transform:translate(618px,236px) rotate(-9deg) scale(.92)}
 @media (prefers-reduced-motion:no-preference){
   .map .sel{stroke-dasharray:330;stroke-dashoffset:330;animation:draw .7s .35s cubic-bezier(.2,.7,.2,1) forwards}
   .map .psheet{animation:rise .45s .9s cubic-bezier(.2,.7,.2,1) backwards}
@@ -87,33 +78,27 @@ h4{font:800 var(--step-0)/1.3 var(--font-body);margin:var(--s5) 0 var(--s1)}
   @keyframes rise{from{transform:translate(322px,470px);opacity:0}}
 }
 @media (min-width:1080px){
-  .hero{min-height:868px}
+  .hero{min-height:828px}
   .hero .wrap{padding-top:clamp(72px,9vw,128px);padding-bottom:var(--s8)}
   .hero-copy{width:min(540px,50% + 118px)}
   .hero-fig{position:absolute;inset:0;margin:0;padding:0;z-index:1}
   .hero-fig .map{left:calc(50% - 150px);top:26px;width:820px;height:760px}
-  .hero-fig .cap{position:absolute;padding:0;right:max(var(--gutter),50% - 600px);bottom:var(--s4);text-align:right;max-width:24em}
-  .stamp-svg{transform:translate(646px,430px) rotate(-9deg)}
-  .sheet-note{display:block;position:absolute;z-index:2;top:var(--s4);right:max(var(--gutter),50% - 600px);margin:0;color:var(--muted)}
 }
 @media (min-width:1280px){.map .margin{display:block}}
+/* where the map ends inside the viewport it would stop in a hard edge: fade the drawing itself (a flat overlay left a seam on the grained paper) */
 @media (min-width:1341px){
-  /* past the sheet's own width the map would end in a hard edge: let the paper take over */
-  .hero-fig::after{content:"";position:absolute;top:0;bottom:0;left:calc(50% + 560px);width:112px;background:linear-gradient(90deg,transparent,var(--bg) 85%)}
-  .hero-fig .cap{z-index:1}
+  .hero-fig .map{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 120px),transparent calc(100% - 8px));mask-image:linear-gradient(90deg,#000 calc(100% - 120px),transparent calc(100% - 8px))}
 }
 
 /* ---------- 2. listing vs register ---------- */
 .versus h2{max-width:19em}
-.versus-grid{display:grid;gap:var(--block);margin-top:var(--block)}
+.versus-grid{display:grid;gap:var(--block);margin-top:min(var(--block),var(--s7))}
 .versus-txt p{max-width:33em}
 .versus-end{font:italic 500 var(--step-1)/1.4 var(--font-display);color:var(--accent);margin-top:var(--s5)}
 .slips{margin:0}
 .slips-row{display:grid;gap:var(--s4);justify-items:start}
 .slip-col{width:min(100%,330px)}
 .slip-col:last-child{justify-self:end}
-.slip-lbl{margin:var(--s6) 0 0;font-size:var(--step--1);color:var(--muted);line-height:1.5}
-.slip-lbl strong{display:block;color:var(--fg);font-size:var(--step-0)}
 .clip{position:relative;rotate:-2.2deg;background:var(--surface);padding:20px 22px 26px;border:1px solid var(--line);box-shadow:4px 4px 0 var(--line);
   clip-path:polygon(0 3%,4% 0,11% 2%,19% 0,27% 3%,36% 1%,46% 3%,57% 0,66% 2%,75% 0,86% 3%,94% 1%,100% 4%,100% 100%,94% 97%,88% 100%,80% 97%,71% 100%,62% 96%,52% 100%,43% 97%,33% 100%,24% 96%,15% 100%,7% 97%,0 100%)}
 .clip p{margin:0}
@@ -143,49 +128,44 @@ h4{font:800 var(--step-0)/1.3 var(--font-body);margin:var(--s5) 0 var(--s1)}
   .hand-arrow{rotate:0deg;margin:70px 0 0}
 }
 @media (min-width:980px){
-  .versus-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s8);align-items:start}
+  .versus-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s8);align-items:center}
   .slips{padding-left:var(--s5)}
 }
 
 /* ---------- 3. steps: three frames of a field sketch on one boundary line ---------- */
-.steps{list-style:none;padding:0;margin:var(--block) 0 0;display:grid;gap:var(--s7);position:relative}
+.steps{list-style:none;padding:0;margin:min(var(--block),var(--s7)) 0 0;display:grid;gap:var(--s7);position:relative}
 .steps li{position:relative;margin:0;padding-left:54px}
 .steps li::before{content:"";position:absolute;left:17px;top:36px;bottom:calc(-1*var(--s7));border-left:1px solid var(--ink)}
 .steps li:last-child::before{display:none}
 .pt{position:absolute;left:0;top:0;width:36px;height:36px;border:1.5px solid var(--ink);border-radius:50%;background:var(--bg-2);display:grid;place-items:center;font:700 19px/1 var(--font-display);z-index:1}
 .frame{display:block;width:100%;height:150px;background:var(--surface);border:1px solid var(--ink)}
 .steps h3{margin-top:var(--s4)}
-.steps p{margin:var(--s2) 0 0;color:var(--muted);max-width:30em}
 @media (min-width:860px){
-  .steps{grid-template-columns:5fr 6.4fr 5fr;gap:var(--s6);padding-top:62px}
+  .steps{grid-template-columns:5fr 6.4fr 5fr;gap:var(--s6);padding-top:54px}
   .steps::before{content:"";position:absolute;left:0;right:0;top:18px;border-top:1px solid var(--ink)}
   .steps li{padding:0}
   .steps li::before{display:none}
-  .pt{top:-62px}
+  .pt{top:-54px}
 }
 
 /* ---------- 4. chapters ---------- */
 .chapter{display:grid;gap:var(--s6);padding-block:var(--block);border-top:1.5px solid var(--fg)}
 .chapter:last-child{padding-bottom:0}
-.moment{color:var(--red);margin:0 0 var(--s3);display:flex;align-items:center;gap:10px}
-.moment::before{content:"";flex:none;width:9px;height:9px;border:1.5px solid var(--red);border-radius:50%}
 .q{font:600 var(--step-2)/1.14 var(--font-display);letter-spacing:-0.012em;text-wrap:balance;max-width:17em}
 .lead-f p{margin:0;max-width:33em}
 .ch-fig{display:grid;gap:var(--s6);align-content:start}
 .chapter .fig{background:var(--surface);border:1px solid var(--ink);padding:var(--s4) var(--s4) var(--s3);box-shadow:4px 4px 0 var(--fg)}
-.chapter .fig-s{box-shadow:none;border-color:var(--line-strong);margin-top:var(--s6);max-width:30em}
 .ch-a>h4:first-child,.ch-b>h4:first-child{margin-top:0}
 .ch-a>p,.ch-b>p{max-width:33em}
 .ch-b .fig{margin-top:var(--s6)}
 .also{border-top:1px solid var(--line-strong)}
 .also-h{color:var(--muted);margin:var(--s3) 0 0}
 .legend{list-style:none;padding:0;margin:var(--s2) 0 0;display:grid;gap:0 var(--s7)}
-.legend li{display:grid;grid-template-columns:64px 1fr;gap:var(--s4);align-items:center;margin:0;padding:var(--s4) 0;border-bottom:1px solid var(--line)}
-.legend svg{width:64px;height:40px}
+.legend li{display:grid;grid-template-columns:64px 1fr;gap:var(--s4);align-items:start;margin:0;padding:var(--s4) 0;border-bottom:1px solid var(--line)}
+.legend svg{width:64px;height:40px;margin-top:2px}
 .legend p{margin:0;font-size:var(--step--1);line-height:1.5;color:var(--muted)}
 .legend strong{display:block;color:var(--fg);font-size:var(--step-0);line-height:1.35}
 .legend.one{margin-top:var(--s6);border-top:1px solid var(--line-strong)}
-.legend.one li{border-bottom:1px solid var(--line)}
 @media (min-width:700px){.legend{grid-template-columns:1fr 1fr}.legend.one{grid-template-columns:1fr}}
 @media (min-width:980px){
   .chapter{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s6);row-gap:var(--block);align-items:start}
@@ -220,17 +200,14 @@ h4{font:800 var(--step-0)/1.3 var(--font-body);margin:var(--s5) 0 var(--s1)}
 .costs::after{content:"";position:absolute;left:-1px;right:-1px;bottom:-7px;height:8px;background:
   linear-gradient(135deg,var(--surface) 5px,transparent 5.5px) 0 0/10px 8px repeat-x,linear-gradient(225deg,var(--surface) 5px,transparent 5.5px) 0 0/10px 8px repeat-x}
 .costs-h{font-weight:800;margin:0 0 var(--s2);display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3)}
-.costs-h span{font:italic 400 12px/1 var(--font-mono);color:var(--red)}
 .costs ul{list-style:none;padding:0;margin:0}
 .costs li,.costs-sum{display:flex;align-items:baseline;gap:6px;margin:0;padding:8px 0;font-size:var(--step--1)}
-.costs li span::after,.costs-sum span::after{content:""}
 .costs li b,.costs-sum b{margin-left:auto;font:italic 400 12px/1 var(--font-mono);color:var(--muted);flex:1;text-align:right;border-bottom:1px dotted var(--line-strong);min-width:3em}
 .costs-sum{border-top:1.5px solid var(--fg);font-weight:800;margin-top:4px;padding-bottom:0}
 
 /* ---------- aerial band ---------- */
 .aerial{margin:0;position:relative;border-block:1px solid var(--ink)}
-.aerial svg{display:block;width:100%;height:clamp(220px,27vw,400px)}
-.aerial .cap{position:absolute;right:var(--gutter);bottom:var(--s3);margin:0;background:var(--surface);border:1px solid var(--ink);padding:3px 9px;font-size:12px}
+.aerial svg{display:block;width:100%;height:clamp(200px,21vw,330px)}
 
 /* ---------- 5. trust ---------- */
 .trust-grid{display:grid;gap:var(--block)}
@@ -245,8 +222,6 @@ h4{font:800 var(--step-0)/1.3 var(--font-body);margin:var(--s5) 0 var(--s1)}
 .nots li{margin:0;padding:var(--s3) 0 var(--s3) 30px;border-bottom:1px solid var(--line);position:relative}
 .nots li::before,.nots li::after{content:"";position:absolute;left:2px;top:1.45em;width:15px;border-top:2px solid var(--red);rotate:45deg}
 .nots li::after{rotate:-45deg}
-.stamp-line{margin:var(--block) 0 0}
-.stamp-line .stamp{font-size:var(--step--1)}
 @media (min-width:980px){
   .trust-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s8);align-items:start}
 }
@@ -254,7 +229,6 @@ h4{font:800 var(--step-0)/1.3 var(--font-body);margin:var(--s5) 0 var(--s1)}
 /* ---------- 6. pricing: a slip on the green band ---------- */
 .band{background:var(--band);color:var(--band-fg)}
 .band :focus-visible{outline-color:var(--band-fg)}
-.band .kick{color:var(--band-muted)}
 .band .intro{color:var(--band-fg)}
 .price-grid{display:grid;gap:var(--block)}
 .plain{list-style:none;padding:0;margin:var(--s6) 0 0;border-top:1px solid var(--band-line);max-width:30em}
@@ -301,7 +275,7 @@ h4{font:800 var(--step-0)/1.3 var(--font-body);margin:var(--s5) 0 var(--s1)}
 @media (min-width:980px){.faq-grid{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:var(--s8);align-items:start}}
 
 /* ---------- 8. closing ---------- */
-.closing{padding-bottom:var(--section)}
+.closing{padding-bottom:var(--block)}
 .closing-in{display:grid;gap:var(--s6);padding-top:var(--block)}
 .closing h2{font-size:var(--step-4);line-height:1.02;letter-spacing:-0.022em}
 .closing p{max-width:26em}
@@ -318,18 +292,16 @@ h4{font:800 var(--step-0)/1.3 var(--font-body);margin:var(--s5) 0 var(--s1)}
 .b-brand .logo{height:30px}
 .b-brand p{margin-top:var(--s3)}
 .b-nav nav{display:flex;flex-wrap:wrap;gap:0 var(--s5);font-size:var(--step--1);font-weight:700}
-.b-nav a{padding:10px 0}
+.b-nav a{padding:12px 0}
 @media (min-width:760px){
   .block{grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr)}
   .block>div{border-right:1px solid var(--line-strong)}
   .b-brand{grid-row:1/3}
   .b-nav{grid-column:2/4;border-right:0!important}
-  .b-src{grid-column:2/3}
-  .b-sheet{grid-column:3/4;border-right:0!important;border-bottom:1px solid var(--line-strong)!important}
+  .b-src{grid-column:2/4;border-right:0!important}
   .b-pub{grid-column:1/4;grid-row:3;border-right:0!important;border-bottom:0!important}
-  .b-sheet{grid-row:2}
 }
-@media (min-width:620px){.chapter .fig{padding:var(--s5) var(--s5) var(--s4)}}
+@media (min-width:620px){.chapter .fig:not(.papers){padding:var(--s5) var(--s5) var(--s4)}}
 
 /* ---------- "Sprawdzisz też" collapses on narrow screens (owner 2026-12-21); a tiny script opens it from 60em ---------- */
 details.also>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:var(--s3);min-height:44px;padding:var(--s2) 0;margin:var(--s2) 0 0}
@@ -337,7 +309,7 @@ details.also>summary::-webkit-details-marker{display:none}
 details.also>summary::after{content:"+";font:400 1.4rem/1 var(--font-body);color:var(--accent)}
 details.also[open]>summary::after{content:"–"}
 details.also>summary:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
-@media (min-width:60em){details.also>summary{pointer-events:none;min-height:0}details.also>summary::after{content:none}}
+@media (min-width:60em){details.also>summary{pointer-events:none;min-height:0;padding:0;margin:var(--s3) 0 0}details.also>summary::after,details.also[open]>summary::after{content:none}}
 /* figures that only repeat their text: drawn from 60em, left out on phones to keep the page short (owner 2026-12-21) */
 @media (max-width:59.99em){.wide-only{display:none!important}.steps .frame{display:none}}
 
@@ -349,7 +321,6 @@ details.also>summary:focus-visible{outline:2px solid var(--fg);outline-offset:2p
   --k4:color-mix(in oklab,var(--accent) 56%,var(--surface));
   --k5:color-mix(in oklab,var(--accent) 88%,var(--surface));
 }
-.rg-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .rg-head{display:grid;gap:var(--s5);margin-bottom:var(--s6)}
 .rg-head .sec-head{margin:0}
 /* segment switch */
@@ -375,7 +346,7 @@ details.also>summary:focus-visible{outline:2px solid var(--fg);outline-offset:2p
 .rg-map{display:block;width:100%;height:auto}
 .rg-frame{fill:none;stroke:var(--ink);stroke-width:1}
 .rg-grat{fill:none;stroke:var(--line);stroke-width:1}
-.rg-gl text{font-size:9.5px}
+.rg-gl text{font-size:9.5px;paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round}
 .rg-sea{font:italic 400 11px var(--font-mono);fill:var(--water);letter-spacing:.16em}
 .rg-a path,.rg-p path{stroke:var(--ink);stroke-width:.9;stroke-linejoin:round}
 .rg-p path{fill:url(#rkp)}
@@ -472,3 +443,95 @@ details.also>summary:focus-visible{outline:2px solid var(--fg);outline-offset:2p
 .rg-card-soon p{margin:0 0 var(--s3)}
 .rg-soon-list{list-style:none;padding:0;margin:0 0 var(--s3);display:flex;flex-wrap:wrap;gap:var(--s2)}
 .rg-soon-list li{font:italic 400 var(--step--1)/1.3 var(--font-mono);border:1px dashed var(--line-strong);padding:4px 10px;margin:0}
+
+/* ================= layout review 2026-12-21: rhythm after the owner's removals (no text involved) ================= */
+/* --- desktop --- */
+.chapters .sec-head{margin-bottom:var(--s6)}
+.top .brand{display:flex;align-items:center;min-height:44px}
+@media (min-width:980px){
+  .chapter{row-gap:var(--s7)}
+  /* pair chapter: the question as close to its content as in the other chapters; both halves share rows, so the two drawings start on one line */
+  .pair .ch-head{margin-bottom:calc(var(--s5) - var(--s7))}
+  .pair .ch-a,.pair .ch-b{display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:0}
+  .pair .notebook{align-self:start}
+  .pair .ch-a>p,.pair .ch-b>p{margin-bottom:0}
+  /* regions, "soon" state only: heading, intro and card in one column, the map beside (the data state keeps its own layout) */
+  .rg:has(.rg-card-soon) .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto 1fr;column-gap:var(--s8);row-gap:var(--s6);align-items:start}
+  .rg:has(.rg-card-soon) .rg-head{grid-column:1;grid-row:1;margin:0;display:block}
+  .rg:has(.rg-card-soon) .rg-grid{display:contents}
+  .rg:has(.rg-card-soon) .rg-side{grid-column:1;grid-row:2}
+  .rg:has(.rg-card-soon) .rg-fig{grid-column:2;grid-row:1/3;justify-self:end;width:100%;max-width:600px}
+}
+/* dark: the hard shadows in the ink colour were the brightest shapes on the page */
+@media (prefers-color-scheme:dark){
+  .chip,.reg,.chapter .fig,.rg-sheet,.rg-card,.costs{box-shadow:4px 4px 0 var(--line-strong)}
+  .chapter .papers{box-shadow:none}
+}
+
+/* --- phones and tablets --- */
+@media (max-width:699px){main.landing{--section:2.75rem}}
+@media (max-width:59.99em){
+  /* neighbours on the same paper with no divider: one gap, not two */
+  .how{padding-bottom:0}
+  .chapters{padding-bottom:0}
+  /* the closed "Sprawdzisz też" row closes its chapter */
+  .chapter{gap:var(--s5)}
+  .chapter:has(>details.also){padding-bottom:0}
+  details.also>summary{margin-top:0;min-height:48px}
+  details.also .legend{margin-top:0}
+  details.also .legend li:last-child{border-bottom:0}
+  .chapter:last-child>details.also{border-bottom:1px solid var(--line-strong)}
+  /* a cell whose only figure is hidden here doubled the grid gap */
+  .ch-fig:has(>.wide-only:only-child){display:none}
+  .trust-side>.wide-only+h3{margin-top:0}
+}
+/* steps without drawings: a compact numbered list on phones, one row from 600px */
+@media (max-width:599px){
+  .steps{gap:var(--s4);margin-top:var(--s5)}
+  .steps li{display:flex;align-items:center;min-height:36px}
+  .steps li::before{bottom:calc(-1*var(--s4))}
+  .steps h3{margin-top:0}
+}
+@media (min-width:600px) and (max-width:859px){
+  .steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5);padding-top:52px;margin-top:var(--s6)}
+  .steps::before{content:"";position:absolute;left:0;right:0;top:18px;border-top:1px solid var(--ink)}
+  .steps li{padding:0}
+  .steps li::before{display:none}
+  .pt{top:-52px}
+  .steps h3{margin-top:0}
+}
+@media (min-width:860px) and (max-width:59.99em){.steps{padding-top:52px}.pt{top:-52px}.steps h3{margin-top:0}}
+/* hero drawing below the copy: less air above the phone; soft right edge where the map ends inside the screen */
+@media (max-width:1079px){
+  .hero-fig{margin-top:var(--s3);padding-top:630px}
+  .hero-fig .map{top:-22px}
+}
+@media (min-width:600px) and (max-width:1079px){
+  .hero-fig .map{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 97px),transparent calc(100% - 8px));mask-image:linear-gradient(90deg,#000 calc(100% - 97px),transparent calc(100% - 8px))}
+}
+/* pricing slip on phones */
+@media (max-width:619px){
+  .plain{margin-top:var(--s5)}
+  .kwit{padding:var(--s5) var(--s5)}
+  .kwit li{padding:8px 0}
+  .kwit-cols{gap:var(--s5)}
+  .kwit-three{margin:var(--s5) 0;padding:var(--s3) 0}
+  .kwit-opts div{padding:var(--s3) 0}
+  .rg-s{font-size:19px}
+  .rg-scale text{font-size:12.5px}
+}
+/* footer on phones: three links on one line */
+@media (max-width:759px){
+  .block>div{padding:var(--s3) var(--s4)}
+  .b-nav nav{gap:0 var(--s4)}
+}
+/* tablet 700–979: chapters in two columns like the desktop; the lone regions card takes the row */
+@media (min-width:700px) and (max-width:979px){
+  .chapter{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--s6);align-items:start}
+  .chapter>.ch-head,.chapter>.also{grid-column:1/-1}
+  .chapter:has(>.ch-fig>.wide-only:only-child)>.ch-txt{grid-column:1/-1}
+  .ch-b .fig{margin-top:var(--s5)}
+  .rg-side:has(>.rg-card:only-child){grid-template-columns:minmax(0,1fr);max-width:660px}
+}
+@media (min-width:520px) and (max-width:699px){.chapter .fig{max-width:480px}}
+@media (max-width:379px){.closing h2{font-size:2.25rem}}
