@@ -1,22 +1,71 @@
-:root { color-scheme: light dark; --fg: #1F1D1A; --muted: #5C574F; --bg: #F7F4EE; --surface: #FFFFFF; --accent: #2F6B3A; --line: #E2DDD3; }
-@media (prefers-color-scheme: dark) { :root { --fg: #F2EFE9; --muted: #B8B1A6; --bg: #1C1B19; --surface: #2A2825; --accent: #7FBF7A; --line: #3A3733; } }
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
-h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 8px; }
-h2 { font-size: 1.2rem; margin: 32px 0 8px; }
-h3 { font-size: 1.05rem; margin: 20px 0 6px; color: var(--accent); }
-p, li { margin: 0 0 12px; }
-a { color: var(--accent); }
-.muted { color: var(--muted); font-size: 0.95rem; }
-.hero { padding: 24px 0 8px; }
-.hero h1 { font-size: 2.2rem; }
-.eyebrow { color: var(--accent); font-weight: 600; font-size: 0.95rem; margin-bottom: 12px; }
-.lead { font-size: 1.12rem; }
-.steps, .features { padding-left: 1.2em; }
-.note { margin-top: 32px; padding: 12px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; color: var(--muted); }
-nav { display: flex; gap: 16px; margin: 24px 0 0; flex-wrap: wrap; }
-footer { margin-top: 48px; color: var(--muted); font-size: 0.9rem; }
-.brand { display: inline-block; color: var(--accent); margin: 0 0 8px; }
-.brand .logo { display: block; height: 44px; width: auto; }
-footer p { margin: 8px 0 0; }
+/* style.css = BASE layer. Loaded by every page. The subpages (privacy, support, regulamin) need nothing else. */
+@font-face{font-family:"Manrope";src:url("/assets/fonts/manrope-var-pl.woff2") format("woff2");font-weight:500 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Brygada 1918";src:url("/assets/fonts/brygada1918-var-pl.woff2") format("woff2");font-weight:500 700;font-style:normal;font-display:swap}
+:root{
+  color-scheme:light dark;
+  /* colour: paper, ink, one green (the plot, the app), one red (a measurement, a note in the margin) */
+  --bg:#F7F4EE; --bg-2:#EFEADF; --surface:#FFFDF8;
+  --fg:#1F1D1A; --muted:#5C574F; --ink:#3B362F;
+  --line:#DCD5C6; --line-strong:#8A8375;
+  --accent:#2F6B3A; --on-accent:#FFFFFF; --accent-tint:#DDE9D5;
+  --red:#B4472E;
+  --contour:#B8935F; --water:#4F7D93; --road:#EFE7D6;
+  --band:#1F3D27; --band-fg:#F7F4EE; --band-muted:#C9D6C6; --band-line:#3B5A43;
+  --device:#1F1D1A; --device-edge:#1F1D1A;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* type */
+  --font-display:"Brygada 1918",Georgia,"Times New Roman",serif;
+  --font-body:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-mono:"Arkusz Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --step--1:clamp(0.8125rem,0.788rem + 0.1087vw,0.875rem);  /* 13 -> 14 px */
+  --step-0:clamp(1rem,0.9755rem + 0.1087vw,1.0625rem);      /* 16 -> 17 */
+  --step-1:clamp(1.125rem,1.052rem + 0.3261vw,1.312rem);    /* 18 -> 21 */
+  --step-2:clamp(1.375rem,1.228rem + 0.6522vw,1.75rem);     /* 22 -> 28 */
+  --step-3:clamp(1.75rem,1.457rem + 1.304vw,2.5rem);        /* 28 -> 40 */
+  --step-4:clamp(2.5rem,1.874rem + 2.783vw,4.1rem);         /* 40 -> 66 */
+  /* space, 4 px base */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px;
+  --gutter:clamp(1.125rem,0.587rem + 2.391vw,2.5rem);
+  --block:clamp(2rem,1.413rem + 2.609vw,3.5rem);
+  --section:clamp(3.5rem,1.935rem + 6.957vw,7.5rem);
+  --wide:1200px; --read:42rem;
+  --radius:4px; --radius-ui:10px;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#1B1A17; --bg-2:#23211D; --surface:#2A2824;
+  --fg:#F2EFE9; --muted:#B8B1A6; --ink:#CFC8BA;
+  --line:#3A3733; --line-strong:#7A746A;
+  --accent:#7FBF7A; --on-accent:#14210F; --accent-tint:#26382A;
+  --red:#E58A6E;
+  --contour:#7A6548; --water:#7FA9BC; --road:#2B2823;
+  --band:#16261A; --band-fg:#F2EFE9; --band-muted:#B8C4B4; --band-line:#2C4232;
+  --device:#0E0D0C; --device-edge:#7A746A;
+  --grain:none;
+}}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+body{margin:0;background:var(--bg) var(--grain);color:var(--fg);font:500 var(--step-0)/1.6 var(--font-body);text-rendering:optimizeLegibility}
+h1,h2{font-family:var(--font-display);font-weight:600;line-height:1.1;letter-spacing:-0.015em;text-wrap:balance;margin:0}
+h3{font-family:var(--font-body);font-weight:800;line-height:1.25;letter-spacing:-0.01em;margin:0}
+h1{font-size:var(--step-3)} h2{font-size:var(--step-2);margin-top:var(--block)} h3{font-size:var(--step-1)}
+p,li{margin:0 0 var(--s3);text-wrap:pretty}
+strong,b{font-weight:800}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:0.2em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--fg);outline-offset:3px;border-radius:2px}
+::selection{background:var(--accent);color:var(--on-accent)}
+img,svg{max-width:100%}
+.muted{color:var(--muted);font-size:var(--step--1)}
+.brand{display:inline-block;color:var(--accent)} .brand .logo{display:block;height:36px;width:auto}
+
+/* plain pages (privacy, support, regulamin): body > main without the .landing class */
+main{max-width:var(--read);margin:0 auto;padding:var(--s6) var(--gutter) var(--s8)}
+main>.brand{margin-bottom:var(--s7)}
+main>h1{margin-bottom:var(--s5);padding-bottom:var(--s5);border-bottom:1.5px solid var(--fg)}
+main>h2{padding-top:var(--s5);border-top:1px solid var(--line);margin-bottom:var(--s3)}
+main>h3{margin:var(--s5) 0 var(--s2)}
+main ul,main ol{padding-left:1.2em}
+main>nav{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);margin-top:var(--s5)}
+footer{margin-top:var(--s7);padding-top:var(--s4);border-top:1px solid var(--line);color:var(--muted);font-size:var(--step--1)}
+footer p{margin:var(--s2) 0 0}
+.skip{position:absolute;left:-999px;top:0} .skip:focus{left:var(--s4);top:var(--s4);z-index:20;background:var(--surface);color:var(--fg);padding:var(--s2) var(--s4);border:1.5px solid var(--fg);border-radius:var(--radius)}
