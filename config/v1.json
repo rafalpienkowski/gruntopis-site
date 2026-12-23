@@ -7,7 +7,8 @@
     "mpzp": "https://mapy.geoportal.gov.pl/wss/ext/KrajowaIntegracjaMiejscowychPlanowZagospodarowaniaPrzestrzennego",
     "kiut": "https://integracja.gugik.gov.pl/cgi-bin/KrajowaIntegracjaUzbrojeniaTerenu",
     "nmt": "https://services.gugik.gov.pl/nmt/",
-    "shadedRelief": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMT/GRID1/WMS/ShadedRelief"
+    "shadedRelief": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMT/GRID1/WMS/ShadedRelief",
+    "egib": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/EGIB/WFS/UslugaZbiorcza"
   },
   "layers": {
     "kieg": {
@@ -186,6 +187,18 @@
       "enabled": true
     },
     "footprint": {
+      "enabled": true
+    },
+    "flood": {
+      "enabled": true
+    },
+    "planIndicators": {
+      "enabled": true
+    },
+    "areaCheck": {
+      "enabled": true
+    },
+    "registeredArea": {
       "enabled": true
     }
   },
