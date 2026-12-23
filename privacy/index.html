@@ -25,17 +25,18 @@
 <h2>Jakie dane opuszczają urządzenie i dokąd trafiają</h2>
 <p>Aby pokazać działkę, statystykę cen i fakty o działce, aplikacja łączy się bezpośrednio z publicznymi usługami Głównego Urzędu Geodezji i Kartografii (GUGiK):</p>
 <ul>
-<li><strong>Wyszukiwanie działki (ULDK):</strong> współrzędne miejsca dotkniętego na mapie albo Twojej lokalizacji po naciśnięciu „Moja lokalizacja”, identyfikator działki albo wpisana nazwa obrębu z numerem działki.</li>
+<li><strong>Wyszukiwanie działki i jej powierzchni (ULDK, ewidencja gruntów):</strong> współrzędne miejsca dotkniętego na mapie albo Twojej lokalizacji po naciśnięciu „Moja lokalizacja”, identyfikator działki albo wpisana nazwa obrębu z numerem działki (wyszukiwanie działki i jej powierzchni w ewidencji).</li>
 <li><strong>Rejestr cen nieruchomości (RCN):</strong> prostokątny obszar wokół wybranej działki, dla którego pobierane są dane o transakcjach.</li>
 <li><strong>Fakty o działce (wysokość terenu, użytki gruntowe, sieci uzbrojenia, plan miejscowy):</strong> współrzędne punktów na wybranej działce i w jej najbliższym otoczeniu albo obszar wokół działki.</li>
 <li><strong>Warstwy mapy (granice działek, plany miejscowe, uzbrojenie terenu, rzeźba terenu):</strong> zakres wyświetlanego fragmentu mapy.</li>
 </ul>
 <p>GUGiK przetwarza te zapytania jako niezależny administrator, na zasadach swoich usług. Zapytania nie zawierają Twojego imienia, adresu e-mail ani innego identyfikatora.</p>
+<p>Do usługi map zagrożenia powodziowego Państwowego Gospodarstwa Wodnego Wody Polskie trafiają: obszar wokół wybranej działki (sprawdzenie, czy działka leży w obszarze zagrożenia powodzią) oraz obszar widocznej mapy, gdy włączysz warstwę „Zagrożenie powodziowe”.</p>
 <p>Przy uruchomieniu aplikacja pobiera plik ustawień ze strony gruntopis.pl (hostowanej w GitHub Pages), bez żadnych danych o Tobie. Jak każdy serwer, GitHub może technicznie odnotować adres IP.</p>
 <p>Zakupy w aplikacji obsługuje Apple. Twórca aplikacji nie otrzymuje Twoich danych płatniczych ani danych konta Apple.</p>
 
 <h2>Wyszukiwanie adresu</h2>
-<p>Gdy wpiszesz w wyszukiwarce adres albo nazwę miejscowości, ten tekst trafia do Apple (usługa map w systemie iOS), na zasadach Apple, aby znaleźć to miejsce. Wynik tylko przesuwa mapę. Wyników z Apple aplikacja nie zapisuje. Pełny numer działki nie jest wysyłany do Apple.</p>
+<p>Gdy wpiszesz w wyszukiwarce adres albo nazwę miejscowości, ten tekst trafia do Apple (usługa map w systemie iOS), na zasadach Apple, aby znaleźć to miejsce. Wynik tylko przesuwa mapę. Wyników z Apple aplikacja nie zapisuje; w historii wyszukiwania na Twoim urządzeniu zostaje tylko nazwa wybranego adresu lub miejscowości. Pełny numer działki nie jest wysyłany do Apple.</p>
 
 <h2>Linki otwierane poza aplikacją</h2>
 <p>Aplikacja niczego nie wysyła sama. Te linki otwierasz Ty, jednym dotknięciem:</p>
@@ -52,7 +53,7 @@
 <p>Podkład mapy (zwykły i satelitarny) dostarcza Apple w ramach systemu iOS, na zasadach Apple. Warstwy z granicami działek pobierane są z usług GUGiK dla obszaru widocznego na ekranie.</p>
 
 <h2>Dane na urządzeniu</h2>
-<p>Na urządzeniu (i w jego kopii zapasowej) zostają tylko: ostatni widok mapy, wyniki analiz z ostatnich 30 dni, podręczna pamięć warstw mapy, działki, które zapiszesz, oraz lista odblokowanych działek i informacje o zakupach. Możesz je usunąć, usuwając aplikację, z jednym wyjątkiem: lista odblokowanych działek, informacja o wykorzystanych darmowych odblokowaniach i o zakupach są zapisane w pęku kluczy urządzenia i zostają tam także po usunięciu aplikacji, aby po ponownej instalacji zakupy i odblokowania były nadal dostępne, a darmowe odblokowania nie liczyły się od nowa. Nie trafiają do iCloud ani do twórcy aplikacji, jedynie do zaszyfrowanej kopii zapasowej urządzenia, jeśli z niej korzystasz.</p>
+<p>Na urządzeniu (i w jego kopii zapasowej) zostają tylko: ostatni widok mapy, wyniki analiz z ostatnich 30 dni, podręczna pamięć warstw mapy, 10 ostatnio oglądanych działek (dane działki, ostatni wynik analizy i wpisana przez Ciebie cena), działki, które zapiszesz: ich nazwa, wpisana przez Ciebie cena, powierzchnia domu wpisana do kalkulatora podatku i ostatni wynik analizy, historia wyszukiwania: 10 ostatnio wyszukanych działek i adresów, oraz lista odblokowanych działek i informacje o zakupach. Działki możesz usunąć w każdej chwili na liście „Zapisane i ostatnie”, a historię wyszukiwania w polu wyszukiwania („Wyczyść historię”). Wszystkie te dane możesz usunąć, usuwając aplikację, z jednym wyjątkiem: lista odblokowanych działek, informacja o wykorzystanych darmowych odblokowaniach i o zakupach są zapisane w pęku kluczy urządzenia i zostają tam także po usunięciu aplikacji, aby po ponownej instalacji zakupy i odblokowania były nadal dostępne, a darmowe odblokowania nie liczyły się od nowa. Nie trafiają do iCloud ani do twórcy aplikacji, jedynie do zaszyfrowanej kopii zapasowej urządzenia, jeśli z niej korzystasz.</p>
 <p>Tekst wklejony przyciskiem „Wklej” (na przykład cena z ogłoszenia) jest odczytywany tylko na telefonie. Aplikacja go nie zapisuje i nigdzie nie wysyła.</p>
 
 <h2>Dzienniki</h2>
