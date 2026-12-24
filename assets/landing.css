@@ -555,3 +555,5 @@ details.also>summary:focus-visible{outline:2px solid var(--fg);outline-offset:2p
 }
 @media (min-width:520px) and (max-width:699px){.chapter .fig{max-width:480px}}
 @media (max-width:379px){.closing h2{font-size:2.25rem}}
+/* regions: link to the price pages */
+.rg-go{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
