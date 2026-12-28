@@ -62,7 +62,7 @@
 <p class="lead">Gruntopis pokazuje ceny działek z&nbsp;transakcji zapisanych w&nbsp;publicznym Rejestrze Cen Nieruchomości, a&nbsp;nie z&nbsp;ogłoszeń. Wskazujesz działkę na mapie i&nbsp;po kilku sekundach widzisz medianę ceny za&nbsp;m² w&nbsp;jej okolicy.</p>
 <p class="lead-2">Do tego plan miejscowy, uzbrojenie, zagrożenie powodziowe i&nbsp;koszty zakupu. Bez konta, bez reklam.</p>
 <div class="cta">
-<p class="chip"><svg class="tg" aria-hidden="true"><use href="#tg"/></svg><span><b>Wkrótce w&nbsp;App Store</b><small>Trzy pierwsze działki odblokujesz za darmo.</small></span></p>
+<p class="chip"><svg class="tg" aria-hidden="true"><use href="#tg"/></svg><span><b>Wkrótce w&nbsp;App Store</b><small>Pierwszą działkę odblokujesz za darmo.</small></span></p>
 <a class="more" href="#co">Zobacz, co sprawdzisz <svg viewBox="0 0 12 14" width="12" height="14" aria-hidden="true"><path d="M6,1V12M1.5,7.5L6,12L10.5,7.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
 </div>
 </div>
@@ -118,10 +118,10 @@
 <text x="22" y="124" font-weight="800" font-size="36" letter-spacing="-.02em">142 <tspan font-size="17" font-weight="700" letter-spacing="0">zł/m²</tspan></text>
 <text x="246" y="124" font-size="13" fill="var(--muted)" text-anchor="end">mediana</text>
 <g transform="translate(22 138)"><rect width="256" height="8" rx="4" fill="var(--bg-2)"/><rect x="65" width="123" height="8" rx="4" fill="var(--accent)"/><rect x="119.5" y="-5" width="3" height="18" rx="1.5" fill="var(--fg)"/>
-<text x="68" y="27" font-size="13" fill="var(--muted)" text-anchor="end">118</text><text x="185" y="27" font-size="13" fill="var(--muted)">171</text><text x="126.5" y="27" font-size="13" fill="var(--muted)" text-anchor="middle">typowy przedział</text></g>
-<text x="22" y="184" font-size="13" fill="var(--muted)">23 transakcje · 2023–2025 · <tspan x="22" dy="16">w promieniu 2 km</tspan></text>
-<line x1="22" x2="278" y1="211" y2="211" stroke="var(--line)"/>
-<text x="22" y="228" font-size="13" fill="var(--muted)">Statystyka cen z RCN, <tspan x="22" dy="16">nie wycena rzeczoznawcy.</tspan></text>
+<text x="68" y="27" font-size="13" fill="var(--muted)" text-anchor="end">118</text><text x="185" y="27" font-size="13" fill="var(--muted)">171</text><text x="126.5" y="43" font-size="13" fill="var(--muted)" text-anchor="middle">typowy przedział (pełna analiza)</text></g>
+<text x="22" y="198" font-size="13" fill="var(--muted)">23 transakcje · 2023–2025 · <tspan x="22" dy="15">w promieniu 2 km</tspan></text>
+<line x1="22" x2="278" y1="222" y2="222" stroke="var(--line)"/>
+<text x="22" y="238" font-size="13" fill="var(--muted)">Statystyka cen z RCN, <tspan x="22" dy="16">nie wycena rzeczoznawcy.</tspan></text>
 <rect x="100" y="264" width="100" height="4.5" rx="2.2" fill="var(--fg)" opacity=".8"/>
 </g>
 </g>
@@ -147,7 +147,7 @@
 <div class="versus-grid">
 <div class="versus-txt">
 <p>Cena w&nbsp;ogłoszeniu to propozycja. Cena w&nbsp;akcie notarialnym to fakt. Sprzedaże działek są zapisywane w&nbsp;publicznym Rejestrze Cen Nieruchomości, ale mało kto do niego zagląda, bo nie jest wygodny.</p>
-<p>Gruntopis zagląda tam za Ciebie i&nbsp;pokazuje wynik jako statystykę: medianę i&nbsp;typowy przedział cen w&nbsp;okolicy wskazanej działki.</p>
+<p>Gruntopis zagląda tam za Ciebie i&nbsp;pokazuje wynik jako statystykę: medianę, a&nbsp;w&nbsp;pełnej analizie także typowy przedział cen w&nbsp;okolicy wskazanej działki.</p>
 <p class="versus-end">Jedno i&nbsp;drugie warto znać, zanim zaczniesz negocjować.</p>
 </div>
 <figure class="slips">
@@ -204,7 +204,7 @@
 <h4>Twoja cena na tle rynku</h4>
 <p>Wpisujesz cenę z&nbsp;ogłoszenia. Aplikacja pokazuje, czy mieści się w&nbsp;typowym przedziale cen transakcji w&nbsp;okolicy. Nie wymyśla „wartości” działki: porównuje cenę, którą podasz.</p>
 <h4>Ceny w&nbsp;okolicy</h4>
-<p>Mediana ceny za&nbsp;m² i&nbsp;typowy przedział, osobno dla działek zabudowanych i&nbsp;niezabudowanych.</p>
+<p>Mediana ceny za&nbsp;m², osobno dla działek zabudowanych i&nbsp;niezabudowanych. W&nbsp;pełnej analizie także typowy przedział cen.</p>
 </div>
 </div>
 <div class="ch-fig">
@@ -214,7 +214,7 @@
 <rect x="10" y="110" width="340" height="12" rx="6" fill="var(--bg-2)"/><rect x="96" y="110" width="148" height="12" rx="6" fill="var(--accent)"/>
 <rect x="161.5" y="100" width="3" height="32" fill="var(--fg)"/>
 <g class="lbl"><text x="96" y="147">118</text><text x="244" y="147">171</text></g><text class="lbl f" x="163" y="92">mediana 142</text>
-<path d="M96,157v6H244v-6" fill="none" stroke="var(--ink)"/><text class="lbl" x="170" y="181">typowy przedział · 23 transakcje</text>
+<path d="M96,157v6H244v-6" fill="none" stroke="var(--ink)"/><text class="lbl" x="170" y="181">typowy przedział (pełna analiza) · 23 transakcje</text>
 <path d="M300,104V70" stroke="var(--red)" stroke-width="1.5"/><circle cx="300" cy="116" r="7" fill="var(--surface)" stroke="var(--red)" stroke-width="2.5"/>
 <rect x="251" y="30" width="90" height="40" rx="4" fill="var(--surface)" stroke="var(--red)" stroke-width="1.4"/><text class="lbl r" x="296" y="46">oferta</text><text class="ui" x="296" y="63" text-anchor="middle" style="--fs:13.5" font-weight="800" fill="var(--fg)">189 zł/m²</text>
 <text class="lbl r" x="300" y="147">powyżej</text>
@@ -449,7 +449,7 @@
 <h3>Za darmo, dla każdej działki</h3>
 <ul>
 <li>Karta działki</li>
-<li>Statystyka cen w&nbsp;okolicy</li>
+<li>Mediana cen w&nbsp;okolicy i&nbsp;liczba transakcji</li>
 <li>Lista „Czy można tu budować?”</li>
 <li>Koszty zakupu</li>
 <li>Raport PDF</li>
@@ -460,11 +460,11 @@
 <ul>
 <li>Porównanie z&nbsp;ceną oferty</li>
 <li>Trend cen</li>
-<li>Przymierzanie domu do działki</li>
+<li>Typowy przedział cen</li>
 </ul>
 </div>
 </div>
-<p class="kwit-three"><span aria-hidden="true"><svg class="tg"><use href="#tg"/></svg><svg class="tg"><use href="#tg"/></svg><svg class="tg"><use href="#tg"/></svg></span>Trzy pierwsze działki odblokujesz za darmo.</p>
+<p class="kwit-three"><span aria-hidden="true"><svg class="tg"><use href="#tg"/></svg></span>Pierwszą działkę odblokujesz za darmo.</p>
 <h3 class="kwit-h">Dwa sposoby odblokowania</h3>
 <dl class="kwit-opts">
 <div><dt>Jedna działka, na stałe</dt><dd>Dla kogoś, kto ma już upatrzoną działkę. Odblokowujesz ją na stałe.</dd></div>
@@ -487,7 +487,7 @@
 <details><summary>Skąd są ceny?</summary><p>Z&nbsp;publicznego Rejestru Cen Nieruchomości, czyli części państwowego zasobu geodezyjnego. To ceny z&nbsp;transakcji, nie z&nbsp;ogłoszeń.</p></details>
 <details><summary>Dlaczego nie widzę pojedynczych transakcji?</summary><p>Celowo. Aplikacja pokazuje tylko statystyki: każda liczba powstaje z&nbsp;co najmniej 5&nbsp;transakcji, a&nbsp;typowy przedział z&nbsp;co najmniej 10. Pojedynczych cen, transakcji ani stron umów nie pokazujemy.</p></details>
 <details><summary>A&nbsp;jeśli w&nbsp;okolicy było mało transakcji?</summary><p>Wtedy aplikacja nie poda liczby opartej na mniej niż 5&nbsp;transakcjach. Przy każdym wyniku widzisz, ile transakcji za nim stoi, z&nbsp;jakiego okresu i&nbsp;z&nbsp;jakiego obszaru.</p></details>
-<details><summary>Co jest za darmo, a&nbsp;co płatne?</summary><p>Za darmo: karta działki, statystyka cen w&nbsp;okolicy, lista „Czy można tu budować?”, koszty zakupu i&nbsp;raport PDF. Płatna jest pełna analiza: porównanie z&nbsp;ceną oferty, trend cen i&nbsp;przymierzanie domu. Trzy pierwsze działki odblokujesz za darmo.</p></details>
+<details><summary>Co jest za darmo, a&nbsp;co płatne?</summary><p>Za darmo: karta działki, mediana cen w&nbsp;okolicy z&nbsp;liczbą transakcji, lista „Czy można tu budować?”, koszty zakupu i&nbsp;raport PDF. Płatna jest pełna analiza: porównanie z&nbsp;ceną oferty, trend cen i&nbsp;typowy przedział cen. Pierwszą działkę odblokujesz za darmo.</p></details>
 </div>
 <div class="faq-col">
 <details><summary>Czy dostęp na 90&nbsp;dni odnowi się sam?</summary><p>Nie. Dostęp na 90&nbsp;dni nie odnawia się automatycznie.</p></details>
@@ -506,7 +506,7 @@
 <div class="closing-in">
 <h2>Najpierw sprawdź. Potem negocjuj.</h2>
 <div>
-<p>Gruntopis będzie dostępny w&nbsp;App Store. Trzy pierwsze działki odblokujesz za darmo.</p>
+<p>Gruntopis będzie dostępny w&nbsp;App Store. Pierwszą działkę odblokujesz za darmo.</p>
 <p class="chip"><svg class="tg" aria-hidden="true"><use href="#tg"/></svg><span><b>Wkrótce w&nbsp;App Store</b></span></p>
 </div>
 </div>
