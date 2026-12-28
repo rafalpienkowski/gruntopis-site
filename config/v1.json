@@ -215,8 +215,9 @@
     "maxRequests": 8
   },
   "purchases": {
-    "freeUnlocks": 3,
-    "verdict": "paid"
+    "freeUnlocks": 1,
+    "verdict": "paid",
+    "typicalRange": "paid"
   },
   "support": {
     "email": "kontakt@gruntopis.pl"
