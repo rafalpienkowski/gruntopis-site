@@ -182,7 +182,7 @@ h4{font:800 var(--step-0)/1.3 var(--font-body);margin:var(--s5) 0 var(--s1)}
 .legend p{margin:0;font-size:var(--step--1);line-height:1.5;color:var(--muted)}
 .legend strong{display:block;color:var(--fg);font-size:var(--step-0);line-height:1.35}
 .legend.one{margin-top:var(--s6);border-top:1px solid var(--line-strong)}
-/* full rows only: an odd last item takes the whole row; from 980 px three items make one row, four make 2 + 2, five make 3 + 2 */
+/* full rows only: an odd last item takes the whole row; from 980 px two or three items make one row, four make 2 + 2, five make 3 + 2 */
 @media (min-width:700px){.legend{grid-template-columns:1fr 1fr}.legend.one{grid-template-columns:1fr}.also .legend li:last-child:nth-child(odd){grid-column:1/-1}}
 @media (min-width:980px){
   .chapter{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s6);row-gap:var(--block);align-items:start}
@@ -192,7 +192,7 @@ h4{font:800 var(--step-0)/1.3 var(--font-body);margin:var(--s5) 0 var(--s1)}
   .also{grid-column:1/-1}
   .also .legend{grid-template-columns:repeat(6,1fr)}
   .also .legend li,.also .legend li:last-child:nth-child(odd){grid-column:span 2}
-  .also .legend li:first-child:nth-last-child(4),.also .legend li:first-child:nth-last-child(4)~li,.also .legend li:first-child:nth-last-child(5)~li:nth-child(n+4){grid-column:span 3}
+  .also .legend li:first-child:nth-last-child(2),.also .legend li:first-child:nth-last-child(2)~li,.also .legend li:first-child:nth-last-child(4),.also .legend li:first-child:nth-last-child(4)~li,.also .legend li:first-child:nth-last-child(5)~li:nth-child(n+4){grid-column:span 3}
 }
 /* notebook page (Rys. 4) */
 .notebook{margin-top:var(--s6);max-width:25em;background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius);padding:var(--s4) var(--s5) var(--s3) 44px;position:relative;rotate:-.8deg;
