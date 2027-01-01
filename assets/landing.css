@@ -261,10 +261,7 @@ h4{font:800 var(--step-0)/1.3 var(--font-body);margin:var(--s5) 0 var(--s1)}
 .kwit h3{font-size:var(--step-0);padding-bottom:var(--s3);border-bottom:1.5px solid var(--fg)}
 .kwit ul{list-style:none;padding:0;margin:0}
 .kwit li{margin:0;padding:10px 0;border-bottom:1px solid var(--line)}
-.kwit-three{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4);margin:var(--s6) 0;padding:var(--s4) 0;border-block:1px dashed var(--line-strong);font-weight:800;font-size:var(--step-1);line-height:1.3}
-.kwit-three span{display:inline-flex;gap:6px;color:var(--accent)}
-.kwit-three .tg{width:24px;height:24px}
-.kwit-h{border:0!important;padding:0!important;font:italic 400 var(--step--1)/1.4 var(--font-mono)!important;color:var(--red);letter-spacing:0}
+.kwit .kwit-h{margin:var(--s6) 0 var(--s3);border:0!important;padding:0!important;font:italic 400 var(--step--1)/1.4 var(--font-mono)!important;color:var(--red);letter-spacing:0}
 .kwit-opts{margin:var(--s2) 0 0;display:grid}
 .kwit-opts div{padding:var(--s4) 0;border-top:1px solid var(--line)}
 .kwit-opts div:last-child{padding-bottom:0}
@@ -477,7 +474,6 @@ i.t5{background:var(--k5)}
   .kwit{padding:var(--s5) var(--s5)}
   .kwit li{padding:8px 0}
   .kwit-cols{gap:var(--s5)}
-  .kwit-three{margin:var(--s5) 0;padding:var(--s3) 0}
   .kwit-opts div{padding:var(--s3) 0}
 }
 /* footer on phones: three links on one line */
