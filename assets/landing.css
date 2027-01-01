@@ -77,7 +77,6 @@ h4{font:800 var(--step-0)/1.3 var(--font-body);margin:var(--s5) 0 var(--s1)}
 .more svg{color:var(--accent)}
 .hero-fig{margin:var(--s5) 0 0;position:relative;padding-top:652px}
 .hero-fig .map{position:absolute;top:0;left:calc(50% - 401px);width:697px;height:646px;max-width:none}
-.paper-map{opacity:.55}
 .map .dim{font:italic 400 13px var(--font-mono);fill:var(--red);text-anchor:middle}
 /* the three steps: numbered notes on the drawing (svg) and their texts (the list after the svg) */
 .co path{fill:none;stroke:var(--red);stroke-width:1.1}
@@ -224,11 +223,19 @@ h4{font:800 var(--step-0)/1.3 var(--font-body);margin:var(--s5) 0 var(--s1)}
 .costs-sum{border-top:1.5px solid var(--fg);font-weight:800;margin-top:4px;padding-bottom:0}
 
 /* ---------- aerial band ---------- */
-.aerial{margin:0;position:relative;border-block:1px solid var(--ink)}
-.aerial svg{display:block;width:100%;height:clamp(200px,21vw,330px)}
-/* the band is 1600 units wide: its one label keeps 11 px on narrower screens */
-@media (max-width:1279px){.aerial text{font-size:16.5px}}
-@media (max-width:1099px){.aerial text{font-size:18.8px}}
+/* the photo and its marks share one centred box of 1920 x 420 (1 unit = 1 px = 0.8 m of ground), wider only on screens above 1920 px */
+.aerial{margin:0;position:relative;overflow:hidden;height:clamp(200px,21vw,330px);border-block:1px solid var(--ink);background:#6F6A55}
+.aerial img,.aerial-ink{position:absolute;left:50%;top:50%;width:max(1920px,100%);height:auto;max-width:none;transform:translate(-50%,-50%)}
+.aerial img{filter:saturate(1.08) contrast(1.05)}
+@media (max-width:500px){.aerial img{width:500px}}
+.aerial-ink .sel{fill:rgba(141,214,131,.35);stroke:#FFFDF8;stroke-width:2.2;stroke-linejoin:round}
+.aerial-ink .case{fill:none;stroke:rgba(20,24,14,.6);stroke-width:4.6}
+.aerial-ink .pts circle{fill:#2F6B3A;stroke:#FFFDF8;stroke-width:1.5}
+.aerial-ink .lead{fill:none;stroke:#FFFDF8;stroke-width:1.4}
+.aerial-ink rect{fill:#FFFDF8;stroke:#1F1D1A}
+.aerial-ink .n{font-size:14px;font-weight:800;fill:#1F4A28;text-anchor:middle}
+.aerial-ink .eg{font:italic 400 13px var(--font-mono);fill:#9E3520;paint-order:stroke;stroke:#FFFDF8;stroke-width:3.6px;stroke-linejoin:round}
+@media (max-width:59.99em){.aerial{margin-top:var(--s7)}}
 
 /* ---------- 5. trust ---------- */
 .trust-grid{display:grid;gap:var(--block)}
@@ -495,3 +502,91 @@ i.t5{background:var(--k5)}
 }
 @media (min-width:520px) and (max-width:699px){.chapter .fig{max-width:480px}}
 @media (max-width:379px){.closing h2{font-size:2.25rem}}
+
+/* ================= 2027-01-01: orthophoto in the hero (owner's variant B), picture first on phones, gmina cards, price slip ================= */
+/* every photo is the GUGiK orthophoto (HighResolution service); marks on a photo keep one set of colours in the light and the dark scheme, because the photo does not change */
+.photo-credit{position:absolute;right:10px;bottom:10px;font:700 12px/1 var(--font-body);color:#1F1D1A;background:rgba(255,253,248,.92);padding:6px 9px;border-radius:12px}
+
+/* ---------- hero: the screen of the phone. The picture lies under the drawing and shares its origin and scale: 0.85 below 1080 px, 1:1 from 1080 px ---------- */
+.scr-photo img{position:absolute;left:calc(50% - 128.15px);top:36.65px;width:256.7px;height:328.1px;max-width:none;object-fit:cover;border-radius:35px 35px 0 0;background:#6B7353}
+@media (min-width:1080px){.scr-photo img{left:calc(var(--mx) + 321px);top:95px;width:302px;height:386px;border-radius:41px 41px 0 0}}
+.map .on-photo .sel{fill:rgba(141,214,131,.3);stroke:#FFFDF8;stroke-width:2.6;stroke-linejoin:round}
+.map .on-photo .sel.case{fill:none;stroke:rgba(20,24,14,.6);stroke-width:5.4}
+.map .on-photo .pts circle{fill:#2F6B3A;stroke:#FFFDF8;stroke-width:1.8}
+.map .on-photo .dim,.map .on-photo .hlnum{paint-order:stroke;stroke:#FFFDF8;stroke-width:3.6px;stroke-linejoin:round}
+.map .on-photo .dim{fill:#9E3520}
+.map .on-photo .hlnum{fill:#1F4A28}
+.map .on-photo .eg{text-anchor:end}
+.co .co-on{stroke:#FFFDF8;stroke-width:1.6}
+.co circle.co-on{fill:#FFFDF8;stroke:none}
+@media (prefers-reduced-motion:no-preference){.map .on-photo .sel{stroke-dasharray:360;stroke-dashoffset:360}}
+
+/* ---------- hero: the orthophoto as a sheet behind the phone ---------- */
+/* the picture shares the origin of the drawing (x 120, y -26 of its 820 x 760 units) and shows 1.5 m of ground in a unit; the phone shows the framed spot at 0.41 m */
+.hero-photo{position:absolute;top:0;left:0;right:0;height:664px;overflow:hidden;background:#6F6A55;clip-path:inset(0 max(0px,calc(50% - 299px)))}
+.hero-photo::after{content:"";position:absolute;inset:0 max(0px,calc(50% - 299px));border:1px solid var(--ink);border-inline-width:0;pointer-events:none}
+.hero-photo img{position:absolute;left:calc(50% - 299px);top:-44px;width:598.4px;height:731px;max-width:none;object-fit:cover;filter:saturate(1.08) contrast(1.06) brightness(.9)}
+.photo-ink{position:absolute;left:calc(50% - 299px);top:-44px;width:714px;height:731px;max-width:none}
+.photo-ink .zoom,.photo-ink .spot,.photo-ink .x{display:none}
+.photo-ink path{fill:none;stroke:#FFFDF8;stroke-width:1.4}
+.photo-ink .x{stroke-width:1.1;opacity:.85}
+.photo-ink .case{stroke:rgba(20,24,14,.55);stroke-width:3.4}
+.photo-ink .spot{fill:rgba(141,214,131,.55);stroke-width:1.2}
+.hero-photo .photo-credit{right:max(10px,calc(50% - 289px))}
+.ph-shadow{fill:#0C0B0A;opacity:.5}
+.map .ph-edge{stroke:rgba(255,253,248,.5);stroke-width:1.5}
+.co .co-lead{stroke:#FFFDF8;stroke-width:1.4}
+.co .co-case{stroke:rgba(20,24,14,.6);stroke-width:3.4}
+.map .margin text{fill:#FFFDF8;paint-order:stroke;stroke:rgba(20,24,14,.6);stroke-width:3px}
+.map .north path{stroke:#FFFDF8}
+.hero-fig .map{-webkit-mask-image:none!important;mask-image:none!important}
+@media (min-width:600px) and (max-width:1079px){.hero-photo::after{border-inline-width:1px}}
+@media (min-width:1080px){
+  .hero-photo{height:auto;bottom:0;clip-path:inset(0 max(0px,calc(50% - 810px)) 0 max(600px,calc(50% - 20px)))}
+  .hero-photo::after{inset:0 max(0px,calc(50% - 810px)) 0 max(600px,calc(50% - 20px));border-width:0 1px}
+  .hero-photo img,.photo-ink{left:calc(var(--mx) + 120px);top:0;width:840px;height:860px}
+  .photo-ink .zoom,.photo-ink .spot,.photo-ink .x{display:inline}
+  .hero-photo .photo-credit{right:max(12px,calc(50% - 798px));bottom:12px}
+}
+/* below 1080 px: the headline, then the picture, then the rest of the copy (the order in the markup stays: headline, copy, picture).
+   The band is 34 px taller than the drawing, so the credit sits under the phone. */
+@media (max-width:1079px){
+  .hero{display:flex;flex-direction:column}
+  .hero .wrap,.hero-copy{display:contents}
+  .hero .hero-copy>*{margin-inline:var(--gutter)}
+  .hero h1{margin-top:var(--s6)}
+  .hero-fig{order:1;margin-top:0;padding-top:664px}
+  .hero .lead,.hero .lead-2,.hero .cta{order:2}
+  .hero .cta{margin-bottom:var(--block)}
+  .callouts{padding-top:var(--s4)}
+}
+
+/* ---------- gmina cards under the region map ---------- */
+.rg:has(+ .rg-more){border-bottom:0;padding-bottom:0}
+.rg-more{border-top:0;padding-block:var(--s6) var(--section)}
+.rg-photos{list-style:none;margin:0;padding:0;display:grid;gap:var(--s5)}
+.rg-photos li{margin:0}
+.rg-ph{display:grid;height:100%;align-content:start;background:var(--surface);color:var(--fg);border:1px solid var(--ink);box-shadow:4px 4px 0 var(--fg);text-decoration:none}
+.rg-ph img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border-bottom:1px solid var(--ink);background:#6F6A55}
+.rg-ph-t{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:2px var(--s4);padding:var(--s3) var(--s4) var(--s4)}
+.rg-ph-t b{font:600 var(--step-2)/1.15 var(--font-display);letter-spacing:-.012em}
+.rg-ph-v{font:700 var(--step-2)/1.15 var(--font-display);color:var(--red);white-space:nowrap}
+.rg-ph-v small{font:800 var(--step--1)/1 var(--font-body)}
+.rg-ph-s{grid-column:1/-1;font-size:var(--step--1);line-height:1.45;color:var(--muted)}
+.rg-ph:hover b,.rg-ph:focus-visible b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.16em;text-decoration-color:var(--accent)}
+.rg-more .cap{margin-top:var(--s4)}
+@media (min-width:700px){.rg-photos{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:700px) and (max-width:979px){.rg-ph-t{grid-template-columns:1fr}}
+@media (prefers-color-scheme:dark){.rg-ph{box-shadow:4px 4px 0 #0C0B0A}}
+
+/* ---------- price slip from 620 px: the two ways of unlocking stand under the short list, so no column stays half empty ---------- */
+@media (min-width:620px){
+  .kwit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--s7);align-items:start}
+  .kwit-cols{display:contents}
+  .kwit-cols>div:first-child{grid-column:1;grid-row:1/span 3}
+  .kwit-cols>div:last-child,.kwit .kwit-h,.kwit-opts{grid-column:2}
+  .kwit .kwit-h{margin-top:var(--s5)}
+  .kwit-opts{grid-template-columns:1fr}
+  .kwit-opts div{padding-bottom:var(--s4)}
+  .kwit-opts div:last-child{padding-bottom:0}
+}
