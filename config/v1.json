@@ -215,7 +215,7 @@
     "maxRequests": 8
   },
   "purchases": {
-    "freeUnlocks": 1,
+    "freeUnlocks": 0,
     "verdict": "paid",
     "typicalRange": "paid"
   },
